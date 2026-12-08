@@ -1,0 +1,14 @@
+name: My First Workflow
+
+on: [push]
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Welcome
+        run: echo "GitHub Actions is working!"
+
+      - name: Check Git
+        run: git --version
