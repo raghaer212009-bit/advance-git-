@@ -7,8 +7,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Welcome
-        run: echo "GitHub Actions is working!"
+      - name: Get Repository Code
+        uses: actions/checkout@v4
 
-      - name: Check Git
-        run: git --version
+      - name: Check days.txt
+        run: test -s days.txt
+
+      - name: Check story.txt
+        run: test -s story.txt
+
+      - name: Testing Complete
+        run: echo "All tests passed!"
