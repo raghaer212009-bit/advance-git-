@@ -1,21 +1,32 @@
-name: My First Workflow
+name: Multiple Jobs Practice
 
 on: [push]
 
 jobs:
-  first-job:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Get Repository Code
+      - name: Get Code
         uses: actions/checkout@v4
 
-      - name: Check days.txt
+      - name: Build Project
+        run: echo "Build completed!"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Code
+        uses: actions/checkout@v4
+
+      - name: Test days.txt
         run: test -s days.txt
 
-      - name: Check story.txt
+      - name: Test story.txt
         run: test -s story.txt
 
-      - name: Testing Complete
-        run: echo "All tests passed!"
-
+  final:
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Final Message
+        run: echo "All jobs completed successfully!"
