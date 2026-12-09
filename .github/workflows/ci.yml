@@ -19,5 +19,3 @@ jobs:
       - name: Testing Complete
         run: echo "All tests passed!"
 
-      - name: Practice Failure
-        run: exit 1
